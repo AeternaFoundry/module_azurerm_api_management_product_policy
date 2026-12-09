@@ -6,5 +6,15 @@ resource "azurerm_api_management_product_policy" "api_management_product_policie
   resource_group_name = each.value.resource_group_name
   xml_content         = each.value.xml_content
   xml_link            = each.value.xml_link
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
